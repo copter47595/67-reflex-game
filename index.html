@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 7 Meme Rhythm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen w-screen overflow-hidden bg-gray-950 text-white select-none">
+    <!-- Flash Overlay for Screen Effects -->
+    <div id="flashOverlay" class="fixed inset-0 pointer-events-none z-20"></div>
+    
+    <!-- Leaderboard Panel -->
+    <div id="leaderboardPanel" class="leaderboard-panel">
+        <div class="leaderboard-header">
+            <div class="leaderboard-title">TOP 100 HIGH SCORES</div>
+            <div class="leaderboard-subtitle">Cyber Leaderboard</div>
+        </div>
+        <ul id="leaderboardList" class="leaderboard-list">
+            <li class="empty-leaderboard">No scores yet! Be the first...</li>
+        </ul>
+        <div class="my-stats-bar">
+            <div class="my-stats-title">MY PERFORMANCE</div>
+            <div class="my-stats-row">
+                <span class="my-stats-label">Your Best:</span>
+                <span id="myBestCombo" class="my-stats-value">0</span>
+            </div>
+            <div class="my-stats-row">
+                <span class="my-stats-label">Global Rank:</span>
+                <span id="myGlobalRank" class="my-stats-value">-</span>
+            </div>
+            <div class="my-stats-row">
+                <span class="my-stats-label">Total 6-7 Combos:</span>
+                <span id="myTotalCombos" class="my-stats-value">0</span>
+            </div>
+            <div class="my-stats-row">
+                <span class="my-stats-label">Current Tier:</span>
+                <span id="myCurrentTier" class="my-stats-value tier-noob">NOOB</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Touch Zones -->
+    <div id="touchLeft" class="fixed left-0 top-0 w-1/2 h-full z-10 key-area cursor-pointer pointer-events-auto"></div>
+    <div id="touchRight" class="fixed right-0 top-0 w-1/2 h-full z-10 key-area cursor-pointer pointer-events-auto"></div>
+    
+    <!-- Main Game UI -->
+    <div class="relative z-20 h-full flex flex-col items-center justify-center pointer-events-none">
+        
+        <!-- Top-Left Stats -->
+        <div class="absolute top-6 left-6 flex flex-col gap-3 items-start pointer-events-auto">
+            <div class="text-cyan-400">
+                <div class="text-xs opacity-70 uppercase tracking-wider">Combo Chain</div>
+                <div id="chainDisplay" class="text-3xl font-bold neon-text">0</div>
+            </div>
+            <div class="text-pink-400">
+                <div class="text-xs opacity-70 uppercase tracking-wider">Streak</div>
+                <div id="streakDisplay" class="text-3xl font-bold neon-text">0</div>
+            </div>
+            <div class="text-yellow-400">
+                <div class="text-xs opacity-70 uppercase tracking-wider">Best Combo</div>
+                <div class="flex items-center gap-2">
+                    <div id="bestComboDisplay" class="text-3xl font-bold neon-text">0</div>
+                    <div id="newBestText"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top-Right Controls -->
+        <div class="absolute top-6 right-6 flex flex-col gap-3 items-end pointer-events-auto">
+            <div class="flex gap-3">
+                <button id="muteToggle" class="sound-toggle neon-text" title="Toggle Sound">🔊</button>
+                <button id="downloadBtn" class="download-btn neon-text" title="Download Card">📸 CARD</button>
+            </div>
+            <div class="flex gap-3">
+                <button id="leaderboardToggle" class="leaderboard-toggle neon-text">📊 LEADERBOARD</button>
+                <button id="shareBtn" class="share-btn neon-text">📤 SHARE</button>
+            </div>
+        </div>
+        
+        <!-- Center Display -->
+        <div id="mainDisplay" class="text-center z-50">
+            <div class="text-gray-500 text-2xl mb-4 tracking-widest uppercase">Combo</div>
+            <div id="comboDisplay" class="combo-display font-black neon-text text-white">0</div>
+            <div id="rankDisplay" class="rank-display rank-noob mt-2">NOOB</div>
+            <div id="lastKeyDisplay" class="mt-4 text-6xl font-bold opacity-30 h-20">-</div>
+        </div>
+        
+        <!-- 67 Combo Overlay -->
+        <div id="combo67Overlay" class="fixed inset-0 items-center justify-center z-30 pointer-events-none">
+            <div class="text-center combo67-animation">
+                <div class="text-9xl font-black rainbow-text neon-text mb-4">67</div>
+                <div class="text-4xl text-yellow-400 neon-text">COMBO!</div>
+            </div>
+        </div>
+        
+        <!-- Bottom Controls -->
+        <div class="absolute bottom-12 left-0 right-0 flex justify-center gap-4 px-4 items-center">
+            <div id="hintLeft" class="key-hint border-cyan-400 text-cyan-400 neon-text">[ 6 ] TAP LEFT</div>
+            <button id="resetBtn" class="reset-btn neon-text pointer-events-auto">[ R ] RESET</button>
+            <div id="hintRight" class="key-hint border-pink-400 text-pink-400 neon-text">[ 7 ] TAP RIGHT</div>
+        </div>
+        
+        <div class="absolute bottom-32 left-0 right-0 text-center text-gray-400 text-sm">
+            Press <span class="text-cyan-400">6</span> then <span class="text-pink-400">7</span> for COMBO 67!
+        </div>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="audio6" preload="auto"><source src="6.mp3" type="audio/mpeg"></audio>
+    <audio id="audio7" preload="auto"><source src="7.mp3" type="audio/mpeg"></audio>
+    <audio id="audio67" preload="auto"><source src="67.mp3" type="audio/mpeg"></audio>
+    <audio id="audioReset" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

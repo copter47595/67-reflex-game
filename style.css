@@ -1,0 +1,648 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Black Ops One', cursive;
+    background: #0a0a0a;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.neon-text {
+    text-shadow: 
+        0 0 5px currentColor,
+        0 0 10px currentColor,
+        0 0 15px currentColor;
+}
+
+.combo-display {
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 1;
+}
+
+.best-combo-value {
+    font-size: 1.8rem;
+    color: #ffd700;
+    text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+}
+
+@keyframes newBestPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700, 0 0 15px #ffd700;
+    }
+    50% { 
+        transform: scale(1.3); 
+        text-shadow: 0 0 10px #ffd700, 0 0 15px #ffd700, 0 0 20px #ffd700;
+    }
+}
+
+.new-best-animation {
+    animation: newBestPulse 0.5s ease-out;
+}
+
+.new-best-text {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    font-size: 0.9rem;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    white-space: nowrap;
+    animation: newBestText 2s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOutIn {
+    0% { opacity: 1; }
+    50% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.reset-animation {
+    animation: fadeOutIn 0.4s ease-out;
+}
+
+.rank-display {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.rank-noob { color: #888; }
+.rank-amateur { color: #00ccff; text-shadow: 0 0 5px #00ccff; }
+.rank-pro { color: #00ff00; text-shadow: 0 0 8px #00ff00; }
+.rank-master { 
+    color: #ff8800; 
+    text-shadow: 0 0 8px #ff8800, 0 0 12px #ff8800;
+}
+
+@keyframes godShake {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    10% { transform: translate(-3px, 3px) scale(1.02); }
+    20% { transform: translate(3px, -3px) scale(1.05); }
+    30% { transform: translate(-5px, 0) scale(1.03); }
+    40% { transform: translate(5px, 0) scale(1.05); }
+    50% { transform: translate(0, 3px) scale(1.02); }
+    60% { transform: translate(-3px, -3px) scale(1.04); }
+    70% { transform: translate(3px, 3px) scale(1.03); }
+    80% { transform: translate(-2px, 0) scale(1.02); }
+    90% { transform: translate(2px, 0) scale(1.03); }
+}
+
+.rank-god { 
+    color: #ff00ff; 
+    text-shadow: 
+        0 0 5px #ff00ff, 
+        0 0 10px #ff00ff, 
+        0 0 15px #ff00ff;
+    animation: godShake 0.5s ease-in-out infinite, rainbowText 1s linear infinite;
+    font-size: 1.4rem;
+}
+
+@keyframes rainbowText {
+    0% { color: #ff0000; text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000; }
+    17% { color: #ff8800; text-shadow: 0 0 5px #ff8800, 0 0 10px #ff8800, 0 0 15px #ff8800; }
+    33% { color: #ffff00; text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 15px #ffff00; }
+    50% { color: #00ff00; text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00; }
+    67% { color: #00ffff; text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff; }
+    83% { color: #ff00ff; text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 15px #ff00ff; }
+    100% { color: #ff0000; text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000; }
+}
+
+.rainbow-text {
+    animation: rainbowText 1s linear infinite;
+}
+
+@keyframes screenFlash {
+    0% { background-color: transparent; }
+    30% { background-color: rgba(0, 255, 255, 0.4); }
+    60% { background-color: rgba(255, 255, 255, 0.3); }
+    100% { background-color: transparent; }
+}
+
+.flash-animation {
+    animation: screenFlash 0.3s ease-out;
+}
+
+/* Intense Screen Shake Animation for Combo Hit */
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    5% { transform: translate(-12px, 8px) rotate(-2deg); }
+    10% { transform: translate(12px, -8px) rotate(2deg); }
+    15% { transform: translate(-10px, 10px) rotate(-1deg); }
+    20% { transform: translate(10px, -10px) rotate(1deg); }
+    25% { transform: translate(-8px, 6px) rotate(-2deg); }
+    30% { transform: translate(8px, -6px) rotate(2deg); }
+    35% { transform: translate(-6px, 4px) rotate(-1deg); }
+    40% { transform: translate(6px, -4px) rotate(1deg); }
+    45% { transform: translate(-4px, 2px) rotate(0deg); }
+    50% { transform: translate(4px, 0px) rotate(0deg); }
+    55% { transform: translate(-2px, -2px) rotate(0deg); }
+    60% { transform: translate(2px, 2px) rotate(0deg); }
+    65% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.shake {
+    animation: shake 0.2s ease-out !important;
+}
+
+@keyframes comboPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.3); }
+    60% { transform: scale(1.15); }
+    80% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+.combo-pop {
+    animation: comboPop 0.3s ease-out;
+}
+
+@keyframes combo67Pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+.combo67-animation {
+    animation: combo67Pop 0.6s ease-out forwards;
+}
+
+#combo67Overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    pointer-events: none;
+}
+
+#combo67Overlay.show {
+    display: flex;
+}
+
+.share-btn {
+    background: rgba(0, 0, 0, 0.7);
+    border: 3px solid #00ff88;
+    border-radius: 12px;
+    padding: 8px 20px;
+    font-size: 1rem;
+    color: #00ff88;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Black Ops One', cursive;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.share-btn:hover {
+    background: rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 15px rgba(0, 255, 136, 0.3);
+    transform: scale(1.05);
+}
+
+.share-btn:active {
+    transform: scale(0.95);
+}
+
+.toast-notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 255, 136, 0.9);
+    color: #000;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 255, 255, 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* Sound Toggle Button */
+.sound-toggle {
+    position: relative;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sound-toggle:hover {
+    background: rgba(0, 255, 136, 0.2);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+    transform: scale(1.05);
+}
+
+.sound-toggle.muted {
+    border-color: #ff4444;
+    opacity: 0.6;
+}
+
+.sound-toggle.muted:hover {
+    background: rgba(255, 68, 68, 0.2);
+    box-shadow: 0 0 8px rgba(255, 68, 68, 0.4);
+}
+
+/* Download Achievement Card Button */
+.download-btn {
+    position: relative;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ccff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    color: #00ccff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Black Ops One', cursive;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.download-btn:hover {
+    background: rgba(0, 204, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 204, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.leaderboard-toggle {
+    position: relative;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    color: #ffd700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Black Ops One', cursive;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.leaderboard-toggle:hover {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    transform: scale(1.05);
+}
+
+.leaderboard-panel {
+    position: absolute;
+    top: 155px;
+    right: 8px;
+    width: 280px;
+    max-height: 65vh;
+    background: linear-gradient(180deg, rgba(10, 10, 20, 0.95) 0%, rgba(20, 10, 30, 0.95) 50%, rgba(10, 10, 20, 0.95) 100%);
+    border: 3px solid #00ffff;
+    border-radius: 16px;
+    padding: 0;
+    z-index: 55;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.3),
+        0 0 15px rgba(0, 255, 255, 0.1),
+        inset 0 0 15px rgba(0, 255, 255, 0.05);
+}
+
+.leaderboard-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 98%, rgba(0, 255, 255, 0.03) 100%),
+        linear-gradient(0deg, transparent 98%, rgba(0, 255, 255, 0.03) 100%);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.leaderboard-panel.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* Leaderboard header styling */
+.leaderboard-header {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2) 0%, rgba(255, 0, 255, 0.2) 100%);
+    padding: 16px;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.leaderboard-header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ffff, transparent);
+}
+
+.leaderboard-title {
+    text-align: center;
+    font-size: 1rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8), 0 0 10px rgba(0, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: bold;
+}
+
+.leaderboard-subtitle {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #ff00ff;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-top: 4px;
+}
+
+.leaderboard-list {
+    list-style: none;
+    padding: 12px;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(65vh - 280px);
+    position: relative;
+    z-index: 2;
+}
+
+/* Scrollbar styling for cyberpunk look */
+.leaderboard-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.leaderboard-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffff 0%, #ff00ff 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb:hover {
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+}
+
+/* Leaderboard list styling */
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(0, 255, 255, 0.03);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.leaderboard-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #00ffff, #ff00ff);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.leaderboard-item:hover {
+    background: rgba(0, 255, 255, 0.08);
+    border-color: rgba(0, 255, 255, 0.3);
+    transform: translateX(3px);
+}
+
+.leaderboard-item:hover::before {
+    opacity: 1;
+}
+
+.leaderboard-rank {
+    font-weight: bold;
+    min-width: 35px;
+    font-size: 0.9rem;
+}
+
+.leaderboard-score {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.leaderboard-rank.top-1 { 
+    color: #ffd700; 
+    text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+    font-size: 1.1rem;
+}
+.leaderboard-rank.top-2 { 
+    color: #c0c0c0; 
+    text-shadow: 0 0 5px #c0c0c0;
+}
+.leaderboard-rank.top-3 { 
+    color: #cd7f32; 
+    text-shadow: 0 0 5px #cd7f32;
+}
+
+.empty-leaderboard {
+    text-align: center;
+    color: #666;
+    padding: 30px 0;
+    font-style: italic;
+}
+
+/* New entry animation */
+@keyframes newEntryGlow {
+    0%, 100% { 
+        box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.2), 0 0 10px rgba(0, 255, 255, 0.3);
+        border-color: rgba(0, 255, 255, 0.5);
+    }
+    50% { 
+        box-shadow: inset 0 0 15px rgba(255, 0, 255, 0.3), 0 0 15px rgba(255, 0, 255, 0.5);
+        border-color: rgba(255, 0, 255, 0.5);
+    }
+}
+
+.new-entry {
+    animation: newEntryGlow 1.5s ease-in-out 3;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.15) 0%, rgba(255, 0, 255, 0.1) 100%);
+}
+
+/* My Stats Bar - Sticky at bottom */
+.my-stats-bar {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.15) 0%, rgba(139, 0, 139, 0.2) 100%);
+    border: 2px solid #ff00ff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.my-stats-title {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+    padding-bottom: 6px;
+}
+
+.my-stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 0.8rem;
+}
+
+.my-stats-label {
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.my-stats-value {
+    color: #ff00ff;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+}
+
+/* Tier colors for My Stats */
+.tier-noob { color: #888 !important; text-shadow: none !important; }
+.tier-amateur { color: #00ccff !important; text-shadow: 0 0 5px rgba(0, 204, 255, 0.6) !important; }
+.tier-pro { color: #00ff00 !important; text-shadow: 0 0 5px rgba(0, 255, 0, 0.6) !important; }
+.tier-master { color: #ff8800 !important; text-shadow: 0 0 5px rgba(255, 136, 0, 0.6) !important; }
+.tier-god { 
+    color: #ff00ff !important; 
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.8), 0 0 12px rgba(255, 0, 255, 0.5) !important;
+    animation: tierPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes tierPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Custom scrollbar for leaderboard */
+.leaderboard-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.leaderboard-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.leaderboard-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.5);
+    border-radius: 3px;
+}
+
+.leaderboard-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+/* Miss Flash Animation */
+.miss-flash {
+    animation: missFlash 0.5s ease-out;
+}
+
+@keyframes missFlash {
+    0% { background-color: transparent; }
+    50% { background-color: rgba(255, 0, 0, 0.6); }
+    100% { background-color: transparent; }
+}
+
+/* Miss Text Animation */
+.miss-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000, 0 0 15px #ff0000;
+    z-index: 100;
+    animation: missPop 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes missPop {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
