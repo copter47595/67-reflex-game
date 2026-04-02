@@ -612,9 +612,16 @@ async function pressSix() {
         state.expectedNext = '6'; // Reset to expecting 6
         await updateComboDisplay();
         
-        // Auto-save on game over
+        // Auto-save on game over and refresh leaderboard
         if (finalScore > 0) {
             await maybeSyncScore(finalScore, true);
+            await renderLeaderboard(); // Fetch latest from Supabase
+            await updateMyStats(); // Update my stats display
+            
+            // Auto-show leaderboard panel so player sees updated scores
+            if (!elements.leaderboardPanel.classList.contains('show')) {
+                elements.leaderboardPanel.classList.add('show');
+            }
         }
     }
 }
@@ -649,9 +656,16 @@ async function pressSeven(clientX, clientY) {
         // Keep expectedNext as '6' (still waiting for 6)
         await updateComboDisplay();
         
-        // Auto-save on game over
+        // Auto-save on game over and refresh leaderboard
         if (finalScore > 0) {
             await maybeSyncScore(finalScore, true);
+            await renderLeaderboard(); // Fetch latest from Supabase
+            await updateMyStats(); // Update my stats display
+            
+            // Auto-show leaderboard panel so player sees updated scores
+            if (!elements.leaderboardPanel.classList.contains('show')) {
+                elements.leaderboardPanel.classList.add('show');
+            }
         }
     }
 }
@@ -666,28 +680,75 @@ elements.shareBtn.addEventListener('touchstart', (e) => {
     shareResult();
 });
 
-// Share function
-function shareResult() {
+// Share function - captures MY PERFORMANCE card and copies text to clipboard
+async function shareResult() {
     const rank = elements.rankDisplay.textContent;
+    const tierName = elements.myCurrentTier ? elements.myCurrentTier.textContent : getRankName(getBestCombo());
     const bestCombo = getBestCombo();
     const gameUrl = window.location.href;
     
-    const shareText = `I just reached ${rank} with a ${bestCombo} combo in 6-7 Reflex! Can you beat me? 🔥 ${gameUrl}`;
+    const shareText = `I just reached ${rank} (${tierName}) with a ${bestCombo} combo in 6-7 Reflex! Can you beat me? 🔥 ${gameUrl}`;
+    
+    let clipboardSuccess = false;
+    let imageSuccess = false;
     
     // Copy to clipboard
-    navigator.clipboard.writeText(shareText).then(() => {
-        showToast('Copied!');
-    }).catch(err => {
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareText);
+            clipboardSuccess = true;
+        } else {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = shareText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            const successful = document.execCommand('copy');
+            document.body.removeChild(textArea);
+            clipboardSuccess = successful;
+        }
+    } catch (err) {
         console.log('Failed to copy:', err);
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = shareText;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        showToast('Copied!');
-    });
+    }
+    
+    // Capture MY PERFORMANCE card with html2canvas
+    const performanceCard = document.getElementById('myPerformanceCard');
+    if (performanceCard && typeof html2canvas !== 'undefined') {
+        try {
+            showToast('Generating image...');
+            const canvas = await html2canvas(performanceCard, {
+                backgroundColor: '#0a0a1a',
+                scale: 2,
+                useCORS: true,
+                logging: false
+            });
+            
+            // Download the image
+            const link = document.createElement('a');
+            link.download = '67-reflex-score.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            imageSuccess = true;
+        } catch (err) {
+            console.error('Failed to capture card:', err);
+        }
+    } else {
+        console.log('html2canvas not available or card not found');
+    }
+    
+    // Show final confirmation alert
+    if (clipboardSuccess && imageSuccess) {
+        alert('Image Saved & Link Copied! Ready to share!');
+    } else if (imageSuccess) {
+        alert('Image Saved! (Clipboard may require HTTPS)');
+    } else if (clipboardSuccess) {
+        alert('Link Copied! (Image generation failed)');
+    } else {
+        alert('Share failed. Please try again.');
+    }
 }
 
 // Toast notification
